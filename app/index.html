@@ -24,6 +24,7 @@
     </div>
 
     <section class="demo-caja" id="demo-caja" data-demo aria-label="Controles de la demo" hidden>
+    <span class="demo-etiqueta" aria-hidden="true">Demo</span>
     <div class="reloj">
       <div class="fecha-hora">
         <b data-dia>28/08</b>
@@ -35,7 +36,7 @@
     <div class="controles">
       <button type="button" data-siguiente class="principal" title="Ir al próximo momento (flecha derecha)">Siguiente evento →</button>
       <button type="button" data-play title="Pausar (barra espaciadora)" hidden>⏸ Pausar</button>
-      <button type="button" data-reiniciar title="Volver al jueves 28">Reiniciar</button>
+      <button type="button" data-reiniciar title="Volver al jueves 28"><span aria-hidden="true">↺</span> Reiniciar</button>
       <button type="button" data-ritmo class="boton-ritmo" title="Velocidad del reloj: 1× (normal, doble o cuádruple)" aria-label="Velocidad del reloj: 1×"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a10 10 0 0 0-8.7 15h17.4A10 10 0 0 0 12 4zm0 2a8 8 0 0 1 7.4 11H4.6A8 8 0 0 1 12 6zm4.6 3.4-5.7 3.4a1.8 1.8 0 1 0 2.4 2.4z"/></svg><span data-ritmo-valor>1×</span></button>
       <button type="button" data-hoy title="Saltar a la fecha actual con el pronóstico en vivo">Hoy</button>
       <small data-proximo></small>

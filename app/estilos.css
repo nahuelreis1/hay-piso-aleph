@@ -602,6 +602,19 @@ body.demo-abierta .flotante-demo { display: none; }
 .boton-ritmo svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .demo-cerrar { align-self: flex-start; background: none; border: 0; color: var(--tenue); font-size: 20px; line-height: 1; padding: 2px 4px; }
 .demo-cerrar:hover { color: var(--texto); }
+/* The box only drives the demo: next event, restart and today, big enough to read from the jury's seats.
+   The clock, the speed and the "next" line stay in the DOM (main.js keeps writing them) but are not shown. */
+.demo-caja .reloj, .demo-caja [data-ritmo], .demo-caja [data-proximo] { display: none; }
+.demo-caja { gap: 10px 14px; padding: 8px 10px 8px 12px; border-width: 2px; }
+.demo-etiqueta {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+  background: var(--demo); color: #fff; font-weight: 800; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.demo-etiqueta::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: latir-demo 1.4s ease-in-out infinite; }
+@keyframes latir-demo { 50% { opacity: 0.25; } }
+.demo-caja .controles { display: flex; align-items: center; gap: 8px; }
+.demo-caja .controles button { padding: 11px 18px; font-size: 16px; font-weight: 600; border-radius: 11px; }
+.demo-caja .controles button.principal { padding: 11px 24px; font-size: 18px; font-weight: 750; }
 .barra { flex-wrap: wrap; }
 
 /* ---- Balance: the button in the bar and its modal window */
@@ -670,12 +683,11 @@ body.demo-abierta .flotante-demo { display: none; }
   body.modo-hoy .franja-resumen { flex-wrap: wrap; gap: 2px 10px; padding: 4px 10px; white-space: normal; }
   /* Compact box: the next event in the first row, three buttons in the second, the cross in the corner. */
   .demo-caja { position: relative; gap: 6px; padding: 7px 10px; }
-  .demo-caja .reloj { padding-right: 26px; }
-  .demo-caja .controles { width: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .demo-caja .controles button { grid-column: span 2; padding: 6px 4px; font-size: 13px; }
-  .demo-caja .controles [data-siguiente] { grid-column: span 6; }
+  .demo-caja .controles { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-caja .controles button { padding: 11px 6px; font-size: 15px; }
+  .demo-caja .controles [data-siguiente] { grid-column: 1 / -1; padding: 13px 8px; font-size: 18px; }
   /* While the clock runs, "Pausar" shares the first row. */
-  .demo-caja .controles [data-play], .demo-caja .controles [data-siguiente]:has(+ [data-play]:not([hidden])) { grid-column: span 3; }
+  .demo-caja .controles [data-play], .demo-caja .controles [data-siguiente]:has(+ [data-play]:not([hidden])) { grid-column: span 1; }
   .demo-cerrar { position: absolute; top: 6px; right: 8px; }
   /* The floating buttons take the right edge: the zoom moves to the left. */
   .maplibregl-ctrl-bottom-right { right: auto; left: 0; bottom: 20px; }
@@ -683,6 +695,6 @@ body.demo-abierta .flotante-demo { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   /* Without movement the white ring alone marks the button. */
-  .demo-caja.llamando, .demo-caja.llamando .controles .a-presionar { animation: none; }
+  .demo-caja.llamando, .demo-caja.llamando .controles .a-presionar, .demo-etiqueta::before { animation: none; }
   .flotante-ia, .flotante-ia .riel-aviso { animation: none; }
 }
