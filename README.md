@@ -1,12 +1,68 @@
-# hay-piso
+# ¿Hay piso?
 
-Proyecto destinado al Aleph hackatón.
+**Predice qué caminos rurales se cortan con la lluvia y cuándo reabren, y le arma al acopio el plan de camiones para sacar la cosecha a tiempo.**
 
-**¿Hay piso?** predice qué caminos rurales se cortan con la lluvia y cuándo reabren, y le arma al acopio el plan de despacho de camiones para sacar la cosecha a tiempo.
+### ▶ Probala en vivo: **<https://hay-piso.nrlabs.com.ar>**
 
-La demo simula la semana del jueves 28 de agosto al jueves 4 de septiembre de 2025 (192 horas) en 30 km alrededor de Arteaga, Santa Fe, con el temporal real del 30 y 31 de agosto. Un motor de reglas fijas calcula hora por hora el color de cada tramo de camino (verde, amarillo o rojo), las rutas y el plan. Una IA trabaja sobre ese estado: avisa antes de que se lo pidan, cambia el plan cuando se lo piden, mueve la cámara del mapa y redacta los mensajes. El modelo de lenguaje nunca calcula un color, una ruta ni una prioridad: los lee del motor.
+Proyecto para la Aleph hackatón. Corre en el navegador, sin registrarse.
 
-El aspecto sigue el sistema de diseño de `app/design-system/`. Por ahora están aplicadas la base (colores y tipografías) y la marca, con su icono en la pantalla de carga, en el encabezado, en el botón "Gestión" y en la pestaña; el resto de las etapas está en `propuesta-sistema-de-diseno.md`.
+![¿Hay piso? en plena demo: el sábado 30 se corta el camino al lote de Pérez, la IA lo detecta, busca otra ruta y avisa por WhatsApp](docs/captura.png)
+
+## Probala en 30 segundos
+
+1. Abrí **<https://hay-piso.nrlabs.com.ar>**.
+2. Tocá el botón rojo **Demo** y después **Siguiente evento →**. Cada clic avanza a un momento clave de una semana real: el temporal del 30 y 31 de agosto de 2025 en Arteaga, Santa Fe.
+3. Mirá cómo los caminos cambian de color (verde, amarillo, rojo), la IA replanifica y les escribe sola a camioneros y productores por WhatsApp (simulado).
+4. Tocá la **gota flotante** (abajo a la derecha) para hablar con **Silo**, la IA. Probá: *"¿Qué saco primero?"* o *"Mandá el camión 3 por otro lado"*.
+5. Tocá cualquier camino del mapa: te muestra cuánta agua retiene y por qué está de ese color.
+6. **Hoy** cambia la simulación por la fecha real, con el pronóstico de lluvia en vivo.
+
+## El problema
+
+En la pampa húmeda la cosecha sale por caminos de tierra. Después de una lluvia fuerte un camino se corta y puede tardar días en volver a pasar. El acopio se entera tarde, los camiones quedan varados y el grano se queda en el campo. **¿Hay piso?** anticipa los cortes hora por hora y reordena el despacho antes de que pase.
+
+## Cómo funciona
+
+```
+ Datos reales                     Motor de reglas (app/motor)            Pantalla
+ ─────────────                    ───────────────────────────            ─────────
+ OpenStreetMap: caminos ──┐       Hora por hora:                   ┌──► Mapa: semáforo y rutas
+ Open-Meteo: lluvia,      ├─────► · agua que retiene cada tramo ───┤
+   humedad, pronóstico  ──┘       · color de cada camino           ├──► Balance de toneladas
+                                  · rutas y plan de despacho       │
+                                                                   └──► IA (Gemini) ──► texto + acciones
+                                                                          lee el estado,   sobre el mapa,
+                                                                          nunca lo calcula el plan y WhatsApp
+```
+
+- **El motor decide, la IA explica y actúa.** Los colores, las rutas y las prioridades salen de reglas fijas y verificables. El modelo de lenguaje nunca calcula un color, una ruta ni una prioridad: los lee del motor.
+- **La IA actúa con 7 herramientas** ([app/ia/herramientas.js](app/ia/herramientas.js)): `enfocar`, `explicar_tramo`, `mover_lote`, `reasignar_camion`, `otra_ruta`, `avisar` y `preguntar_camionero`.
+- **La IA es proactiva:** en cada momento de la semana avisa antes de que se lo pidan.
+- **Si la IA falla o tarda, la app sigue:** hay textos de respaldo armados con los números del motor, y la demo recorre la semana completa igual.
+- **La clave de la API vive solo en el servidor.** Nunca llega al navegador.
+
+## APIs y tecnologías
+
+| Qué | Para qué | Dónde |
+| --- | --- | --- |
+| **Gemini API** (Google, modelo `gemini-3.6-flash`, Interactions API con *function calling* y *streaming*) | La IA: redacta, responde preguntas y ejecuta acciones | [servidor/ia.mjs](servidor/ia.mjs) |
+| **Open-Meteo** | Lluvia y humedad del suelo históricas de la semana del temporal, y pronóstico en vivo para el modo **Hoy** | [servidor/hoy.mjs](servidor/hoy.mjs), [data/](data/) |
+| **OpenStreetMap** y **OSRM** | Red de caminos, cursos de agua y distancias de referencia | [scripts/](scripts/), [data/](data/) |
+| **MapLibre GL JS** 4.7.1 | El mapa | [app/ui/](app/ui/) |
+| **EOxCloudless** | Imagen satelital de fondo | [app/satelite/](app/satelite/) |
+| **Node.js** 20+ | Servidor sin dependencias: no hay `npm install` ni compilación | [server.mjs](server.mjs) |
+| **Docker** y **Coolify** | Despliegue en <https://hay-piso.nrlabs.com.ar> con deploy automático en cada push | [Dockerfile](Dockerfile) |
+
+## Dónde mirar el código
+
+| Si querés ver… | Abrí |
+| --- | --- |
+| Cómo se decide el color de un camino | [app/motor/](app/motor/) |
+| Cómo la IA recibe el estado y qué puede hacer | [app/ia/](app/ia/) y [servidor/ia.mjs](servidor/ia.mjs) |
+| El pronóstico en vivo | [servidor/hoy.mjs](servidor/hoy.mjs) |
+| Las pruebas | [tests/](tests/) |
+
+---
 
 ## Cómo correrla
 
@@ -39,7 +95,7 @@ docker run -p 8787:8787 -e GEMINI_API_KEY=tu_clave hay-piso
 ## Cómo se usa
 
 - El botón **Balance**, arriba a la derecha, abre una ventana con los contadores de toneladas (En riesgo, Salieron a tiempo y Embolsadas), qué cuenta cada uno, el total y un detalle por lote que arranca cerrado. El reloj sigue corriendo y los números se actualizan. En el modo Hoy el botón se oculta.
-- El botón flotante rojo **Demo** muestra en la barra de arriba la fecha, la hora, la lluvia y los controles de la semana, y se oculta mientras la caja está abierta. Al abrirla, el borde de la caja parpadea y después late el primer botón a presionar (**Siguiente evento**, o **Volver a la semana** en el modo Hoy), hasta que se toca algún botón. La caja se cierra con su cruz o al presionar **Hoy**, y entonces vuelve el botón Demo. Al cargar arranca cerrada. Los atajos de teclado funcionan aunque esté cerrada.
+- El botón flotante rojo **Demo** abre arriba la caja de la demo: la etiqueta **DEMO** y tres botones grandes, **Siguiente evento**, **Reiniciar** y **Hoy**. El botón se oculta mientras la caja está abierta. Al abrirla, el borde de la caja parpadea y después late el primer botón a presionar (**Siguiente evento**, o **Volver a la semana** en el modo Hoy), hasta que se toca algún botón. La caja se cierra con su cruz o al presionar **Hoy**, y entonces vuelve el botón Demo. Al cargar arranca cerrada. Los atajos de teclado funcionan aunque esté cerrada.
 - **Siguiente evento** (o flecha derecha) salta al próximo momento de la semana. Mientras el reloj avanza aparece **Pausar** al lado. La barra espaciadora hace avanzar o pausa el reloj. Un clic en la franja de abajo salta a esa hora.
 - La franja de abajo muestra hoy y los 2 días siguientes; la lista "Días después de hoy" la amplía hasta 7. En la simulación, hoy es el día del reloj (la semana termina el jueves 4, así que al final se ven menos días). Con el botón **Hoy**, es la fecha real con el pronóstico en vivo.
 - Tocá cualquier camino del mapa para ver su ficha: cuánta agua retiene, sus umbrales, la curva de la semana y por qué está de ese color.
@@ -53,7 +109,7 @@ docker run -p 8787:8787 -e GEMINI_API_KEY=tu_clave hay-piso
   - Al tocar un camino o un lote, la ficha dice cómo estará y cuándo se prevé que se corte o se vuelva a pasar. Si dice que no hay cortes previstos, es solo hasta el final de esos días.
   - La franja se abre con los 7 días siguientes y, al volver a la semana, queda como estaba.
   - Si no se puede consultar la lluvia por hora, la app lo avisa y no muestra estados.
-- El chat de Silo arranca cerrado: se abre con el botón flotante **Gestión**, que cuenta los mensajes sin leer, y se cierra con la cruz o con Escape.
+- El chat de Silo arranca cerrado: se abre con el botón flotante **Gestión** (la gota de la marca), que cuenta los mensajes sin leer, y se cierra con la cruz o con Escape.
 - La columna de WhatsApp, a la izquierda, arranca abierta con sus dos teléfonos. La franja de abajo y los bloques chicos arrancan cerrados y se abren con su botón de flecha. Los teléfonos, la franja y el chat vuelven a su estado inicial en cada carga. El chat y los bloques cerrados se abren solos cuando la IA espera una respuesta ahí.
 
 ## Pruebas
@@ -79,7 +135,10 @@ app/vendor/         MapLibre GL JS 4.7.1
 data/               Datos ya procesados; los originales están en data/raw/
 scripts/            Cómo se armaron los datos (npm run datos los rehace)
 tests/              Pruebas del motor
+docs/               Captura de pantalla del README
 ```
+
+El aspecto sigue el sistema de diseño de `app/design-system/`. Por ahora están aplicadas la base (colores y tipografías) y la marca; el resto de las etapas está en `propuesta-sistema-de-diseno.md`.
 
 ## Datos y fuentes
 
