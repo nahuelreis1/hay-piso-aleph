@@ -549,32 +549,23 @@ body.plegado-franja { --fila-franja: 36px; }
 body.con-satelite .pueblo { color: #e8eef8; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 5px #000; }
 body.con-satelite .creditos { color: #e8eef8; text-shadow: 0 0 3px #000, 0 0 3px #000; }
 
-/* ---- Floating button of the AI */
+/* ---- Floating button of the AI: the bare brand drop, no box around it */
 .flotante-ia {
-  position: fixed; right: 16px; bottom: calc(var(--fila-franja, 104px) + 92px); z-index: 20;
-  width: 117px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border-radius: 26px; text-align: center;
-  background: linear-gradient(135deg, #5df0b4, #35c98b 55%, #23b3c9); color: #04150d; border: 2px solid #c9ffe6;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 26px rgba(53, 201, 139, 0.65);
+  position: fixed; right: 36px; bottom: calc(var(--fila-franja, 104px) + 84px); z-index: 20;
+  width: 76px; height: 76px; padding: 0; border: 0; background: none; cursor: pointer;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 12px rgba(242, 87, 68, 0.45));
   animation: flotar-ia 3s ease-in-out infinite;
 }
-/* Two rings that grow from the button, one after the other. */
-.flotante-ia::before, .flotante-ia::after {
-  content: ''; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--verde); pointer-events: none;
-  animation: onda-ia 2.2s ease-out infinite;
-}
-.flotante-ia::after { animation-delay: 1.1s; }
-.flotante-ia:hover { filter: brightness(1.1); }
-.flotante-ia:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.flotante-icono, .flotante-icono img { display: block; width: 21px; height: 21px; flex: none; }
-.flotante-texto { font-size: 16px; line-height: 1.2; }
+.flotante-icono { display: block; width: 100%; height: 100%; }
+.flotante-ia:hover { filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 18px rgba(245, 184, 46, 0.7)); }
+.flotante-ia:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 12px; }
 .flotante-ia .riel-aviso {
-  position: absolute; top: -9px; right: -5px; min-width: 25px; height: 25px; font-size: 13px;
+  position: absolute; top: 2px; right: 2px; min-width: 25px; height: 25px; font-size: 13px;
   background: var(--rojo); color: #fff; border: 2px solid #fff;
 }
 .flotante-ia .riel-aviso[hidden] { display: none; }
 body:not(.plegado-ia) .flotante-ia { display: none; }
 @keyframes flotar-ia { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes onda-ia { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.3); } }
 
 /* ---- Demo: red floating button above "Gestión" (or above the AI window) and the box it opens in the header */
 .flotante-demo {
@@ -661,7 +652,7 @@ body.demo-abierta .flotante-demo { display: none; }
 }
 @media (max-width: 1180px) {
   .flotante-ia { bottom: 16px; }
-  .flotante-demo { bottom: 102px; }
+  .flotante-demo { bottom: 108px; }
   body:not(.plegado-ia) .flotante-demo { bottom: calc(8px + 75vh + 10px); bottom: calc(8px + 75svh + 10px); }
   .demo-caja { order: 3; width: 100%; }
   .demo-cerrar { margin-left: auto; }
@@ -693,5 +684,5 @@ body.demo-abierta .flotante-demo { display: none; }
 @media (prefers-reduced-motion: reduce) {
   /* Without movement the white ring alone marks the button. */
   .demo-caja.llamando, .demo-caja.llamando .controles .a-presionar { animation: none; }
-  .flotante-ia, .flotante-ia::before, .flotante-ia::after, .flotante-ia .riel-aviso { animation: none; }
+  .flotante-ia, .flotante-ia .riel-aviso { animation: none; }
 }
