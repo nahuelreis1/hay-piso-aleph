@@ -55,7 +55,7 @@ El orden de la lista depende de si el plan está aprobado:
 urgencia = (campo × 2 si no tiene silobolsa, × 1 si tiene  +  bolsa × 0,2) / horas de jornada hasta el corte previsto
 ```
 
-El corte previsto sale de la vista del clima que el plan cree en esa hora (ver `prediccion-caminos.md`). Si no hay corte previsto, el divisor es 1.000.
+El corte previsto sale de la vista del clima que el plan cree en esa hora (ver [prediccion-caminos.md](prediccion-caminos.md)). Si no hay corte previsto, el divisor es 1.000.
 
 ## Sin plan y con plan
 
@@ -75,7 +75,7 @@ Resultado al final del temporal (lunes 1 a las 00:00):
 
 Por ejemplo, el sábado 30 a las 23:00:
 
-- **Sin plan:** 5.790 t en riesgo, 2.460 t a tiempo, nada embolsado y 11 lotes sin salida. Es lo que muestra `hay-piso.html`.
+- **Sin plan:** 5.790 t en riesgo, 2.460 t a tiempo, nada embolsado y 11 lotes sin salida. Es lo que muestra [diseno/hay-piso.html](diseno/hay-piso.html).
 - **Con plan:** 660 t en riesgo, 4.740 t a tiempo y 2.850 t embolsadas.
 
 Antes del final, los camiones del plan todavía sacan 120 t de las bolsas: por eso al cierre quedan 4.860 t a tiempo y 2.730 t embolsadas.

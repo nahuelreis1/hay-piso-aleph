@@ -135,10 +135,10 @@ app/vendor/         MapLibre GL JS 4.7.1
 data/               Datos ya procesados; los originales están en data/raw/
 scripts/            Cómo se armaron los datos (npm run datos los rehace)
 tests/              Pruebas del motor
-docs/               Captura de pantalla del README
+docs/               Notas técnicas (cálculo de toneladas, predicción de caminos), captura del README y diseno/ con maquetas y la propuesta del sistema de diseño
 ```
 
-El aspecto sigue el sistema de diseño de `app/design-system/`. Por ahora están aplicadas la base (colores y tipografías) y la marca; el resto de las etapas está en `propuesta-sistema-de-diseno.md`.
+El aspecto sigue el sistema de diseño de `app/design-system/`. Por ahora están aplicadas la base (colores y tipografías) y la marca; el resto de las etapas está en [docs/diseno/propuesta-sistema-de-diseno.md](docs/diseno/propuesta-sistema-de-diseno.md).
 
 ## Datos y fuentes
 
